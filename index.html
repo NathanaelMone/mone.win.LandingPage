@@ -1,34 +1,101 @@
 <!doctype html>
-<html class="no-js" lang="">
+<html class="no-js" lang="en" data-theme="light">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title></title>
-  <link rel="stylesheet" href="css/style.css">
-  <meta name="description" content="">
+  <title>mone.win — Under construction</title>
+  <meta name="description" content="mone.win is currently under construction. Services on this domain are coming online one by one.">
+  <link rel="canonical" href="https://mone.win/">
 
-  <meta property="og:title" content="">
-  <meta property="og:type" content="">
-  <meta property="og:url" content="">
-  <meta property="og:image" content="">
-  <meta property="og:image:alt" content="">
+  <meta property="og:title" content="mone.win — Under construction">
+  <meta property="og:description" content="This site is currently under construction.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mone.win/">
+  <meta property="og:site_name" content="mone.win">
+  <meta property="og:image" content="https://mone.win/img/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="mone.win — Under construction">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.png">
-
   <link rel="manifest" href="site.webmanifest">
-  <meta name="theme-color" content="#fafafa">
+  <meta name="theme-color" content="#faf9f6" id="meta-theme-color">
+
+  <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <script>
+    (function () {
+      document.documentElement.classList.replace('no-js', 'js');
+      try {
+        var saved = localStorage.getItem('mone-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+      var meta = document.getElementById('meta-theme-color');
+      if (meta) {
+        meta.setAttribute('content', document.documentElement.getAttribute('data-theme') === 'dark' ? '#141413' : '#faf9f6');
+      }
+    }());
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "mone.win",
+    "url": "https://mone.win/"
+  }
+  </script>
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Add your site or application content here -->
-  <h1>Welcome to the landing page.</h1>
-  <p>This website is still in construction.</p>
-  <script src="js/app.js"></script>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">mone.win</div>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme">Dark</button>
+    </div>
+  </header>
 
+  <main class="main" id="main">
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">Under construction</h1>
+      <p class="lead">
+          mone.win is in construction, but there is alredy some services aviable!      </p>
+    </section>
+
+    <section class="services" aria-labelledby="services-title">
+      <h2 id="services-title">Services</h2>
+      <ul class="service-list">
+        <li class="service-row">
+          <div class="service-info">
+            <span class="service-host">git.mone.win</span>
+            <span class="service-desc">Git hosting</span>
+          </div>
+        </li>
+        <li class="service-row">
+          <div class="service-info">
+            <span class="service-host">cloud.mone.win</span>
+            <span class="service-desc">Nextcloud</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 mone.win</span>
+  </footer>
+
+  <script src="js/app.js" defer></script>
 </body>
 
 </html>

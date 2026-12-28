@@ -1,15 +1,17 @@
 {
-  "name": " ",
-  "version": "0.0.1",
-  "description": "",
+  "name": "mone-win-landing-page",
+  "version": "1.0.0",
+  "description": "Under-construction landing page for mone.win. Plain HTML, CSS, and vanilla JavaScript.",
   "private": true,
+  "homepage": "https://mone.win",
+  "license": "MIT",
   "keywords": [
-    ""
+    "mone.win",
+    "landing-page",
+    "under-construction"
   ],
-  "license": "",
-  "author": "",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --check js/app.js && node --check webpack.common.js && node --check webpack.config.prod.js && node --check webpack.config.dev.js",
     "start": "webpack serve --open --config webpack.config.dev.js",
     "build": "webpack --config webpack.config.prod.js"
   },

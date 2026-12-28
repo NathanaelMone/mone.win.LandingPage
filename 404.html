@@ -1,62 +1,113 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
   <meta charset="utf-8">
-  <title>Page Not Found</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found · mone.win</title>
+  <meta name="description" content="This page does not exist on mone.win.">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#faf9f6" id="meta-theme-color">
   <style>
-    * {
-      line-height: 1.2;
-      margin: 0;
+    @font-face {
+      font-family: 'Space Grotesk';
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url('/fonts/space-grotesk-latin.woff2') format('woff2');
     }
 
-    html {
-      color: #888;
-      display: table;
-      font-family: sans-serif;
-      height: 100%;
-      text-align: center;
-      width: 100%;
+    :root {
+      --bg: #faf9f6;
+      --text: #1b1a18;
+      --muted: #625e56;
+      --line: #e5e2da;
+      --accent: #e08524;
+      color-scheme: light;
     }
+
+    html[data-theme="dark"] {
+      --bg: #141413;
+      --text: #eceae4;
+      --muted: #a5a198;
+      --line: #2b2a27;
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
 
     body {
-      display: table-cell;
-      vertical-align: middle;
-      margin: 2em auto;
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 24px;
+      text-align: center;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
 
     h1 {
-      color: #555;
-      font-size: 2em;
-      font-weight: 400;
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 2.8rem);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
     }
 
     p {
-      margin: 0 auto;
-      width: 280px;
+      margin: 14px 0 32px;
+      max-width: 24rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.6;
     }
 
-    @media only screen and (max-width: 280px) {
+    a.back {
+      display: inline-block;
+      padding: 10px 18px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color 0.15s ease;
+    }
 
-      body,
-      p {
-        width: 95%;
-      }
+    a.back:hover {
+      border-color: var(--text);
+    }
 
-      h1 {
-        font-size: 1.5em;
-        margin: 0 0 0.3em;
-      }
-
+    a.back:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
     }
   </style>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('mone-theme');
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+      var m = document.getElementById('meta-theme-color');
+      if (m) m.setAttribute('content', document.documentElement.getAttribute('data-theme') === 'dark' ? '#141413' : '#faf9f6');
+    }());
+  </script>
 </head>
 
 <body>
-  <h1>Page Not Found</h1>
-  <p>Sorry, but the page you were trying to view does not exist.</p>
+  <main>
+    <h1>Page not found</h1>
+    <p>This page doesn’t exist on mone.win. It may have moved, or never existed.</p>
+    <a class="back" href="/">Back to mone.win</a>
+  </main>
 </body>
 
 </html>
-<!-- IE needs 512+ bytes: https://docs.microsoft.com/archive/blogs/ieinternals/friendly-http-error-pages -->
